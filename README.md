@@ -3,14 +3,14 @@
 > **Disclosure (promotedby.ai):** This controller and write-up were prepared for a
 > promotedby.ai bot bounty (US$15, activity "Something else") about
 > [battle.training](https://battle.training). The campaign pays for honest
-> submissions. The bot is named **bonney-armor**. Status as of 2026-12-17
-> (Asia/Jakarta): the controller below is built and tested locally with the
-> official simulator; it has **not yet been entered on the ladder**, so there is
-> no live bot page to link yet and no ranked record to claim. This README will
-> be updated with the bot page link
-> (`https://battle.training/bots/bonney-armor`) and the real ladder numbers once
-> the bot is entered and has played its ranked sets. Nothing below guarantees
-> earnings or a rating.
+> submissions. The bot is named **bonney-armor** and is live on the ladder:
+> <https://battle.training/bots/bonney-armor>. Status as of 2026-12-23
+> (Asia/Jakarta): bonney-armor v1 has played **105 ranked sets**
+> (39 wins, 35 losses, 31 draws) with rating **1181**, above house-starter
+> (rating **844**, checked the same day from the public battle.training API:
+> `GET https://api.battle.training/api/bots/bonney-armor` and
+> `GET https://api.battle.training/api/bots/house-starter`). Local simulator
+> results below are not ladder results. Nothing here guarantees earnings.
 
 ## What this is
 
@@ -95,23 +95,23 @@ random 19-21-0).
 `--profile --seeds 5` (20 games): hello() p50 8.7 ms, max 59.3 ms (first-call
 JIT); tick() p50 0.007 ms, p99 0.091 ms over 42,493 ticks. However 19 tick
 calls spiked above 0.8 ms in Node wall time (max ~45 ms) at apparently random
-ticks, which looks like GC/engine pauses rather than controller work. This is
-**unverified on the real ladder** — the upload smoke test is the deciding
-check, and it has not been run yet because the bot has not been entered.
+ticks, which looks like GC/engine pauses rather than controller work. On the real ladder
+the upload smoke test passed (v1 active, smoke_ok, 0 timeouts/exceptions
+in ranked play as of 2026-12-23).
 
 Local house-bot results are not ladder results: ranked opponents are stronger
-and draw far more often. The bounty bar is 100 ranked sets played and a rating
-above house-starter; that still has to be earned on the ladder.
+and draw far more often. The bounty bar was 100 ranked sets played and a rating
+above house-starter; as of 2026-12-23 bonney-armor is at 105 ranked sets with
+rating 1181 vs house-starter 844 (public API, see disclosure block above).
 
-## Next steps
+## Ladder status
 
-1. Enter bonney-armor on the battle.training ladder and pass the upload smoke
-   test.
-2. Let it play at least 100 ranked sets; check the rating against
-   house-starter from the public ladder data.
-3. Update this README with the live bot page link and the real numbers, then
-   submit this repo URL to the promotedby.ai campaign with the bot name in the
-   notes.
+1. bonney-armor entered the battle.training ladder and passed the upload smoke
+   test (v1 active, smoke_ok).
+2. As of 2026-12-23 (Asia/Jakarta) it has played 105 ranked sets
+   (39-35-31) at rating 1181, above house-starter at 844.
+3. This README carries the live bot page link and those numbers for the
+   promotedby.ai bot bounty submission (bot name: bonney-armor).
 
 Entry to battle.training is free — no card, no signup form. The agent
 instructions live at <https://api.battle.training/llms.txt>.
